@@ -1,26 +1,25 @@
 /* ==========================================================================
-   NAVINBALAJI M | NAVY, CREAM & CORAL EDITORIAL PORTFOLIO
-   Warm Cream (#fbf7ef), Deep Navy (#0f1e36), Coral (#c84630 / #ff7a66)
+   NAVINBALAJI M | WARM CREAM, SAGE & VERMILION EDITORIAL PORTFOLIO
+   60% Warm Cream (#f0e7d6), 30% Sage (#9dbdb8), 10% Vermilion (#ea2e00)
    ========================================================================== */
 
 :root {
-    /* Light Theme (Default): Warm Cream & Deep Navy */
-    --bg-canvas: #fbf7ef;
-    --bg-surface: #f2ebdd;
-    --bg-elevated: #ffffff;
-    --bg-code: #e8dfd0;
-    --hero-bg: #0f1e36;
-    --hero-ink: #fbf7ef;
-    --hero-muted: #c8d3e3;
-    --text-primary: #0f1e36;
-    --text-secondary: #2d3f5e;
-    --text-muted: #4b5e7e;
-    --accent: #c84630;
-    --accent-hover: #a93825;
+    --bg-canvas: #f0e7d6;
+    --bg-surface: #9dbdb8;
+    --bg-elevated: #f8f3ea;
+    --bg-code: #e4dac5;
+    --hero-bg: #f0e7d6;
+    --hero-ink: #1b211e;
+    --hero-muted: #3d4843;
+    --text-primary: #1b211e;
+    --text-secondary: #2f3834;
+    --text-muted: #4a5550;
+    --accent: #ea2e00;
+    --accent-hover: #c92800;
     --accent-ink: #ffffff;
-    --border-hairline: rgba(15, 30, 54, 0.13);
-    --border-strong: rgba(15, 30, 54, 0.26);
-    --shadow-elevated: 0 12px 32px rgba(15, 30, 54, 0.1);
+    --border-hairline: rgba(27, 33, 30, 0.14);
+    --border-strong: rgba(27, 33, 30, 0.28);
+    --shadow-elevated: 0 12px 32px rgba(27, 33, 30, 0.1);
 
     --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -319,7 +318,7 @@ body {
 }
 .mobile-resume-btn { width: 100%; margin-top: 12px; min-height: 44px; }
 
-/* Hero — Deep Forest Architectural Block */
+/* Hero — Warm Cream & Sage Architectural Split */
 .hero {
     padding: 72px 0 64px;
     background: var(--hero-bg);
@@ -331,21 +330,25 @@ body {
     color: var(--hero-muted);
 }
 .hero .status-line {
-    background: rgba(246, 245, 240, 0.08);
-    border-color: rgba(246, 245, 240, 0.2);
-    color: var(--hero-ink);
+    background: var(--bg-surface);
+    border-color: var(--border-hairline);
+    color: var(--text-primary);
 }
 .hero .btn-secondary {
-    background: rgba(246, 245, 240, 0.12);
-    color: var(--hero-ink);
-    border-color: rgba(246, 245, 240, 0.28);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
 }
 .hero .btn-ghost {
-    color: var(--hero-muted);
-    border-color: rgba(246, 245, 240, 0.2);
+    color: var(--text-secondary);
+    border-color: var(--border-hairline);
 }
 .hero .accent-ink {
-    color: #ff7a66;
+    color: var(--accent);
+}
+.hero .notebook-stage {
+    background: var(--bg-surface);
+    border-color: var(--border-strong);
 }
 
 .hero-grid {
