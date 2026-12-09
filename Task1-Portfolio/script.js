@@ -6,31 +6,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const root = document.documentElement;
 
-    // 1. Dual-Theme Toggle (Warm Alabaster Light <-> Warm Obsidian Dark)
-    const themeToggleBtn = document.getElementById("themeToggleBtn");
-    const savedTheme = localStorage.getItem("nb_theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
-
-    const applyTheme = (theme) => {
-        root.setAttribute("data-theme", theme);
-        if (themeToggleBtn) {
-            const isDark = theme === "dark";
-            themeToggleBtn.setAttribute("aria-pressed", String(isDark));
-            themeToggleBtn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
-        }
-    };
-    applyTheme(initialTheme);
-
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener("click", () => {
-            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            localStorage.setItem("nb_theme", next);
-            applyTheme(next);
-        });
-    }
-
-    // 2. Reduced Motion Toggle
+    // 1. Reduced Motion Toggle
     const motionToggleBtn = document.getElementById("motionToggleBtn");
     if (motionToggleBtn) {
         motionToggleBtn.addEventListener("click", () => {
@@ -95,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const cmdPaletteBtn = document.getElementById("cmdPaletteBtn");
     const closeCmdBtn = document.getElementById("closeCmdBtn");
     const cmdResumeBtn = document.getElementById("cmdResumeBtn");
-    const cmdThemeBtn = document.getElementById("cmdThemeBtn");
 
     if (cmdPaletteBtn && cmdDialog) {
         cmdPaletteBtn.addEventListener("click", () => cmdDialog.showModal());
@@ -120,12 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
             cmdDialog.close();
             const rm = document.getElementById("resumeModal");
             if (rm && typeof rm.showModal === "function") rm.showModal();
-        });
-    }
-    if (cmdThemeBtn && themeToggleBtn && cmdDialog) {
-        cmdThemeBtn.addEventListener("click", () => {
-            themeToggleBtn.click();
-            cmdDialog.close();
         });
     }
 
