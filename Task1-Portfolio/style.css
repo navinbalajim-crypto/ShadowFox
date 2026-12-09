@@ -1,26 +1,26 @@
 /* ==========================================================================
-   NAVINBALAJI M | SWISS EDITORIAL & DEEP FOREST PORTFOLIO
-   Warm Paper (#f6f5f0), Deep Forest (#16302b), Brass (#9a5012 / #d4883a)
+   NAVINBALAJI M | SWISS EDITORIAL & MIDNIGHT SLATE PORTFOLIO
+   Crisp Paper (#f8fafc), Midnight Slate (#0f1419), Cobalt (#2563eb / #60a5fa)
    ========================================================================== */
 
 :root {
-    /* Light Theme (Default): Swiss Warm Paper & Deep Forest */
-    --bg-canvas: #f6f5f0;
-    --bg-surface: #eceae1;
+    /* Light Theme (Default): Crisp Paper & Midnight Slate */
+    --bg-canvas: #f8fafc;
+    --bg-surface: #f1f5f9;
     --bg-elevated: #ffffff;
-    --bg-code: #e4e1d6;
-    --hero-bg: #16302b;
-    --hero-ink: #f6f5f0;
-    --hero-muted: #c2d1cc;
-    --text-primary: #141a18;
-    --text-secondary: #3b4743;
-    --text-muted: #52615c;
-    --accent: #9a5012;
-    --accent-hover: #7d400d;
+    --bg-code: #e2e8f0;
+    --hero-bg: #0f1419;
+    --hero-ink: #f8fafc;
+    --hero-muted: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
     --accent-ink: #ffffff;
-    --border-hairline: rgba(20, 26, 24, 0.14);
-    --border-strong: rgba(20, 26, 24, 0.28);
-    --shadow-elevated: 0 12px 32px rgba(22, 48, 43, 0.1);
+    --border-hairline: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(15, 23, 42, 0.24);
+    --shadow-elevated: 0 12px 32px rgba(15, 23, 42, 0.08);
 
     --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -33,21 +33,21 @@
 }
 
 [data-theme="dark"] {
-    --bg-canvas: #0d1b18;
-    --bg-surface: #132622;
-    --bg-elevated: #19312c;
-    --bg-code: #203d37;
-    --hero-bg: #091412;
-    --hero-ink: #f6f5f0;
-    --hero-muted: #b5c7c1;
-    --text-primary: #f6f5f0;
-    --text-secondary: #d0dbd7;
-    --text-muted: #9eb3ac;
-    --accent: #e09145;
-    --accent-hover: #eba45e;
-    --accent-ink: #0d1b18;
-    --border-hairline: rgba(246, 245, 240, 0.14);
-    --border-strong: rgba(246, 245, 240, 0.28);
+    --bg-canvas: #0b0f14;
+    --bg-surface: #111821;
+    --bg-elevated: #16202c;
+    --bg-code: #1e293b;
+    --hero-bg: #070a0e;
+    --hero-ink: #f8fafc;
+    --hero-muted: #cbd5e1;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-ink: #0b0f14;
+    --border-hairline: rgba(248, 250, 252, 0.12);
+    --border-strong: rgba(248, 250, 252, 0.26);
     --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
@@ -364,7 +364,7 @@ body {
     border-color: rgba(246, 245, 240, 0.2);
 }
 .hero .accent-ink {
-    color: #e09145;
+    color: #60a5fa;
 }
 
 .hero-grid {
