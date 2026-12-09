@@ -1,48 +1,54 @@
 /* ==========================================================================
-   NAVINBALAJI M | EDITORIAL ENGINEERING PORTFOLIO
-   Claude-inspired Warm Alabaster & Charcoal Ink Dual-Theme System
+   NAVINBALAJI M | SWISS EDITORIAL & DEEP FOREST PORTFOLIO
+   Warm Paper (#f6f5f0), Deep Forest (#16302b), Brass (#9a5012 / #d4883a)
    ========================================================================== */
 
 :root {
-    /* Light Theme (Default): Warm Alabaster & Charcoal Ink */
-    --bg-canvas: #faf9f5;
-    --bg-surface: #f2f0e8;
+    /* Light Theme (Default): Swiss Warm Paper & Deep Forest */
+    --bg-canvas: #f6f5f0;
+    --bg-surface: #eceae1;
     --bg-elevated: #ffffff;
-    --bg-code: #ebe8de;
-    --text-primary: #141413;
-    --text-secondary: #4a4945;
-    --text-muted: #5c5b56;
-    --accent: #b8502e;
-    --accent-hover: #9e4122;
+    --bg-code: #e4e1d6;
+    --hero-bg: #16302b;
+    --hero-ink: #f6f5f0;
+    --hero-muted: #c2d1cc;
+    --text-primary: #141a18;
+    --text-secondary: #3b4743;
+    --text-muted: #52615c;
+    --accent: #9a5012;
+    --accent-hover: #7d400d;
     --accent-ink: #ffffff;
-    --border-hairline: rgba(20, 20, 19, 0.12);
-    --border-strong: rgba(20, 20, 19, 0.24);
-    --shadow-elevated: 0 10px 30px rgba(20, 20, 19, 0.08);
+    --border-hairline: rgba(20, 26, 24, 0.14);
+    --border-strong: rgba(20, 26, 24, 0.28);
+    --shadow-elevated: 0 12px 32px rgba(22, 48, 43, 0.1);
 
-    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="dark"] {
-    --bg-canvas: #141413;
-    --bg-surface: #1c1c1a;
-    --bg-elevated: #232320;
-    --bg-code: #2a2a26;
-    --text-primary: #faf9f5;
-    --text-secondary: #d4d2c9;
-    --text-muted: #a6a49b;
-    --accent: #e07a58;
-    --accent-hover: #eb8f70;
-    --accent-ink: #141413;
-    --border-hairline: rgba(250, 249, 245, 0.12);
-    --border-strong: rgba(250, 249, 245, 0.26);
-    --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --bg-canvas: #0d1b18;
+    --bg-surface: #132622;
+    --bg-elevated: #19312c;
+    --bg-code: #203d37;
+    --hero-bg: #091412;
+    --hero-ink: #f6f5f0;
+    --hero-muted: #b5c7c1;
+    --text-primary: #f6f5f0;
+    --text-secondary: #d0dbd7;
+    --text-muted: #9eb3ac;
+    --accent: #e09145;
+    --accent-hover: #eba45e;
+    --accent-ink: #0d1b18;
+    --border-hairline: rgba(246, 245, 240, 0.14);
+    --border-strong: rgba(246, 245, 240, 0.28);
+    --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 *, *::before, *::after {
@@ -332,10 +338,33 @@ body {
 }
 .mobile-resume-btn { width: 100%; margin-top: 12px; min-height: 44px; }
 
-/* Hero */
+/* Hero — Deep Forest Architectural Block */
 .hero {
     padding: 72px 0 64px;
+    background: var(--hero-bg);
+    color: var(--hero-ink);
     border-bottom: 1px solid var(--border-hairline);
+}
+.hero .hero-lead,
+.hero .scroll-cue {
+    color: var(--hero-muted);
+}
+.hero .status-line {
+    background: rgba(246, 245, 240, 0.08);
+    border-color: rgba(246, 245, 240, 0.2);
+    color: var(--hero-ink);
+}
+.hero .btn-secondary {
+    background: rgba(246, 245, 240, 0.12);
+    color: var(--hero-ink);
+    border-color: rgba(246, 245, 240, 0.28);
+}
+.hero .btn-ghost {
+    color: var(--hero-muted);
+    border-color: rgba(246, 245, 240, 0.2);
+}
+.hero .accent-ink {
+    color: #e09145;
 }
 
 .hero-grid {
