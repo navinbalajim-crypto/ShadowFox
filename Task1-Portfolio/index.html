@@ -29,6 +29,7 @@
 
     <!-- Masthead Navigation -->
     <header class="site-header" id="navbar">
+        <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
         <div class="header-inner">
             <a href="#hero" class="brand" aria-label="Navinbalaji M Homepage">
                 <span class="brand-mark" aria-hidden="true">NB</span>
@@ -154,13 +155,21 @@
         <!-- SELECTED WORK -->
         <section id="work" class="section">
             <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title">Selected Work</h2>
-                    <p class="section-desc">End-to-end systems engineered for clarity, reliability, and measurable performance.</p>
+                <div class="section-head section-head-row">
+                    <div>
+                        <h2 class="section-title">Selected Work</h2>
+                        <p class="section-desc">End-to-end systems engineered for clarity, reliability, and measurable performance.</p>
+                    </div>
+                    <div class="work-filters" role="group" aria-label="Filter projects by category">
+                        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend &amp; AI</button>
+                        <button type="button" class="filter-btn" data-filter="java" aria-pressed="false">Java &amp; DSA</button>
+                        <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend</button>
+                    </div>
                 </div>
 
                 <div class="work-list">
-                    <article class="work-item">
+                    <article class="work-item" data-category="backend" data-reveal>
                         <div class="work-meta">
                             <span class="work-year">2026</span>
                             <span class="work-stack">FastAPI · React.js · AI</span>
@@ -171,7 +180,7 @@
                         </div>
                     </article>
 
-                    <article class="work-item">
+                    <article class="work-item" data-category="java" data-reveal>
                         <div class="work-meta">
                             <span class="work-year">2025</span>
                             <span class="work-stack">Java · OOP · Algorithms</span>
@@ -182,7 +191,7 @@
                         </div>
                     </article>
 
-                    <article class="work-item">
+                    <article class="work-item" data-category="frontend" data-reveal>
                         <div class="work-meta">
                             <span class="work-year">2025</span>
                             <span class="work-stack">HTML5 · CSS3 · Vanilla JS</span>

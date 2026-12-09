@@ -83,6 +83,75 @@ document.addEventListener("DOMContentLoaded", () => {
     if (prevBtn) prevBtn.addEventListener("click", () => showSheet(currentPage - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => showSheet(currentPage + 1));
 
+    const notebookStage = document.querySelector(".notebook-stage");
+    if (notebookStage) {
+        notebookStage.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") showSheet(currentPage - 1);
+            if (e.key === "ArrowRight") showSheet(currentPage + 1);
+        });
+    }
+
+    // 4b. Selected Work Category Filter
+    const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+    const workItems = Array.from(document.querySelectorAll(".work-item"));
+    filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter");
+            filterBtns.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle("is-active", active);
+                b.setAttribute("aria-pressed", String(active));
+            });
+            workItems.forEach((item) => {
+                const match = filter === "all" || item.getAttribute("data-category") === filter;
+                item.classList.toggle("is-hidden", !match);
+                if (match) item.classList.add("is-revealed");
+            });
+        });
+    });
+
+    // 4c. Reading Progress Bar & Active Section Highlighting
+    const readingProgress = document.getElementById("readingProgress");
+    if (readingProgress) {
+        window.addEventListener("scroll", () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+            readingProgress.style.width = `${pct}%`;
+        }, { passive: true });
+    }
+
+    const navLinks = Array.from(document.querySelectorAll(".primary-nav .nav-link"));
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    if ("IntersectionObserver" in window && sections.length && navLinks.length) {
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute("id");
+                    navLinks.forEach((link) => {
+                        link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+                    });
+                }
+            });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+        sections.forEach((sec) => navObserver.observe(sec));
+    }
+
+    // 4d. Editorial Scroll-Reveal
+    const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+    if ("IntersectionObserver" in window && revealEls.length) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-revealed");
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add("is-revealed"));
+    }
+
     // 5. Native <dialog> ATS Resume Modal
     const resumeModal = document.getElementById("resumeModal");
     const openBtns = [
