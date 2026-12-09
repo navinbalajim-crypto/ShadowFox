@@ -159,15 +159,40 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 4c. Reading Progress Bar & Active Section Highlighting
+    // 4c. Reading Progress Bar, Smooth Anchor Scroll & Active Section Highlighting
     const readingProgress = document.getElementById("readingProgress");
+    const heroCopy = document.querySelector(".hero-copy");
+    const notebookStageEl = document.querySelector(".notebook-stage");
+
     if (readingProgress) {
         window.addEventListener("scroll", () => {
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
             readingProgress.style.width = `${pct}%`;
+
+            const reduced = root.getAttribute("data-motion") === "reduced" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (!reduced && window.scrollY < 700) {
+                const offset = window.scrollY * 0.08;
+                if (heroCopy) heroCopy.style.transform = `translateY(${offset}px)`;
+                if (notebookStageEl) notebookStageEl.style.transform = `translateY(${offset * -0.5}px)`;
+            } else {
+                if (heroCopy) heroCopy.style.transform = "";
+                if (notebookStageEl) notebookStageEl.style.transform = "";
+            }
         }, { passive: true });
     }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+            const targetId = anchor.getAttribute("href");
+            if (!targetId || targetId === "#") return;
+            const target = document.querySelector(targetId);
+            if (!target) return;
+            e.preventDefault();
+            const reduced = root.getAttribute("data-motion") === "reduced" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        });
+    });
 
     const navLinks = Array.from(document.querySelectorAll(".primary-nav .nav-link"));
     const sections = Array.from(document.querySelectorAll("main section[id]"));
