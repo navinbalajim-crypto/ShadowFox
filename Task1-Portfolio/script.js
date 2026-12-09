@@ -71,14 +71,63 @@ document.addEventListener("DOMContentLoaded", () => {
     const prevBtn = document.getElementById("notebookPrevBtn");
     const nextBtn = document.getElementById("notebookNextBtn");
     const pageNum = document.getElementById("notebookPageNum");
+    const tabBtns = Array.from(document.querySelectorAll(".notebook-tab-btn"));
     let currentPage = 0;
 
     const showSheet = (index) => {
         if (!sheets.length) return;
         currentPage = (index + sheets.length) % sheets.length;
         sheets.forEach((sheet, i) => sheet.classList.toggle("is-active", i === currentPage));
+        tabBtns.forEach((tab, i) => {
+            const active = i === currentPage;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-selected", String(active));
+        });
         if (pageNum) pageNum.textContent = `${currentPage + 1} / ${sheets.length}`;
     };
+
+    tabBtns.forEach((btn, i) => {
+        btn.addEventListener("click", () => showSheet(i));
+    });
+
+    // Quick Jump Command Palette (Ctrl+K / Cmd+K)
+    const cmdDialog = document.getElementById("cmdDialog");
+    const cmdPaletteBtn = document.getElementById("cmdPaletteBtn");
+    const closeCmdBtn = document.getElementById("closeCmdBtn");
+    const cmdResumeBtn = document.getElementById("cmdResumeBtn");
+    const cmdThemeBtn = document.getElementById("cmdThemeBtn");
+
+    if (cmdPaletteBtn && cmdDialog) {
+        cmdPaletteBtn.addEventListener("click", () => cmdDialog.showModal());
+    }
+    if (closeCmdBtn && cmdDialog) {
+        closeCmdBtn.addEventListener("click", () => cmdDialog.close());
+    }
+    if (cmdDialog) {
+        cmdDialog.querySelectorAll("a.cmd-item").forEach((a) => {
+            a.addEventListener("click", () => cmdDialog.close());
+        });
+        document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+                e.preventDefault();
+                if (cmdDialog.open) cmdDialog.close();
+                else cmdDialog.showModal();
+            }
+        });
+    }
+    if (cmdResumeBtn && cmdDialog) {
+        cmdResumeBtn.addEventListener("click", () => {
+            cmdDialog.close();
+            const rm = document.getElementById("resumeModal");
+            if (rm && typeof rm.showModal === "function") rm.showModal();
+        });
+    }
+    if (cmdThemeBtn && themeToggleBtn && cmdDialog) {
+        cmdThemeBtn.addEventListener("click", () => {
+            themeToggleBtn.click();
+            cmdDialog.close();
+        });
+    }
 
     if (prevBtn) prevBtn.addEventListener("click", () => showSheet(currentPage - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => showSheet(currentPage + 1));
