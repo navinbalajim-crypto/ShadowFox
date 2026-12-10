@@ -247,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const { name, email, message } = buildDraft();
             const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
             const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-            window.location.href = `mailto:navinbalaji@example.com?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:navinbalaji.m@gmail.com?subject=${subject}&body=${body}`;
             if (formStatus) formStatus.textContent = "Opening your email client with the prepared draft.";
         });
     }
